@@ -1,5 +1,3 @@
-# ADR 0001: Usar Apache como Servidor Web
-
 ## Contexto
 Inicialmente se consideró utilizar Nginx como servidor web debido a su rendimiento y escalabilidad en entornos de alta concurrencia y arquitecturas basadas en contenedores. Sin embargo, tras una evaluación detallada de los requerimientos del proyecto, se determinó que Apache ofrece una mayor facilidad de configuración y compatibilidad con entornos de desarrollo locales, como XAMPP y herramientas similares. Además, **Apache tiene integrado soporte para PHP**, lo que elimina la necesidad de configuraciones adicionales como PHP-FPM, simplificando el proceso de despliegue y desarrollo.
 
