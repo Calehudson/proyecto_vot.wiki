@@ -1,5 +1,3 @@
-# ADR 0002: Uso de CodeIgniter 4 como Framework
-
 ## Contexto
 Para el sistema de votación de "Operación Triunfo" se requiere desarrollar un backend que permita un **desarrollo ágil**, una **integración eficiente con Apache**, compatibilidad nativa con PHP y la posibilidad de migrar fácilmente a entornos dockerizados. Dado que aún no se ha implementado el sistema, existe la oportunidad de definir la tecnología que permita construir una aplicación robusta y escalable desde sus inicios, sin introducir complejidad innecesaria.
 
