@@ -1,5 +1,3 @@
-# ADR 0003: Uso de PHP en el Proyecto
-
 ## Contexto
 Realizado en análisis para la implementación del sistema de votación para "Operación Triunfo", se tiene la oportunidad de definir la tecnología que se utilizará para el desarrollo del backend. Se requiere una solución que permita:
 - Un **desarrollo ágil y maduro** para la creación de un sistema web robusto.
