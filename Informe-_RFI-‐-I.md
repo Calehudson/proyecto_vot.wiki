@@ -46,19 +46,12 @@ Se adopta dicha metodología por las siguientes razones:
 
 El equipo se organizará de la siguiente manera: 
 
-<html>
-<body>
-<!--StartFragment-->
 Rol | Responsabilidades | Persona a cargo
 -- | -- | --
 Product Owner | Se asegura de que el equipo trabaje en las tareas más importantes, priorizando la consecución de la lista de tareas pendientes (backlog). Adicional es quien se comunica con el cliente. | Jesús Cedeño
 Scrum Master | Guía al equipo a seguir las prácticas ágiles y fomenta la comunicación y mejora continua. Encargado de planificar las tareas y reuniones del equipo. | Melany Herrera
 Desarrolladores | Encargado de construir el producto a través de la implementación de nuevas funcionalidades en CodeIgniter. | Carlos León
 DevOps | Gestiona la infraestructura, automatización y despliegue, permitiendo la integración y entrega continua (CI/CD). | Nawel Terha
-
-<!--EndFragment-->
-</body>
-</html>
 
 ## Herramientas de Gestión de la configuración 
 
