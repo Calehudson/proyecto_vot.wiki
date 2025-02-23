@@ -27,19 +27,12 @@ Para mayor constancia se encuentran grabadas, en la plataforma Teams, las reunio
 
 Se definen los roles necesarios para el cumplimiento de los objetivos del presente proyecto, los mismos se detallan en la siguiente tabla. 
 
-<html>
-<body>
-<!--StartFragment-->
 Rol | Responsabilidades | Persona a cargo
--- | -- | --
+--- | --- | ---
 Líder Técnico | Define la arquitectura del sistema, coordina el desarrollo y revisión de la aplicación. También apoya en la toma de decisiones técnicas. | Melany Herrera
 Desarrollador | Implementa el desarrollo de la web, así como las tareas de despliegue en los entornos de trabajo. | Carlos León
 Administrador de Infraestructura | Gestiona servidores. Administra la base de datos y realiza copias de seguridad. | Nawel Terha
 Líder de gestión del equipo | Organiza las tareas de los miembros del equipo, encargado de la planificación de reuniones y revisión de avances del proyecto. Adicional es quien se comunica con el cliente. | Jesús Cedeño
-
-<!--EndFragment-->
-</body>
-</html>
 
 ## Herramientas de Gestión del proyecto 
 
