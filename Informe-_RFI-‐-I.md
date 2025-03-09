@@ -113,7 +113,8 @@ Finalmente, para ejecutar el sistema se debe acceder a la dirección:
 [Link de ejecución](http://localhost/proyecto_vot) 
 
 El sistema desplegará la pantalla inicial con el formulario de votación como lo muestra la Imagen 1. 
- 
+
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen1.jpg](Imagen 1)
 
 Imagen 1. Pantalla inicial de la aplicación web de votación. 
 
