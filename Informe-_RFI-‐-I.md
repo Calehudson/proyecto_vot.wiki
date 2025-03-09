@@ -143,7 +143,7 @@ Resumen de las elecciones tomadas para el Proyecto Operación Triunfo explicando
 * Arquitectura Monolítica: Simplifica el desarrollo y mantenimiento del sistema, facilitando el despliegue y reduciendo la sobrecarga operativa en equipos pequeños. 
 
 ## Anexos de evidencias 
-
+ 
 Se adjunta listado de evidencias donde se muestra las pruebas de las elecciones realizadas en conjunto por todos los miembros del equipo. 
 [Repositorio GitHub](https://github.com/Calehudson/proyecto_vot)  
 
@@ -153,5 +153,22 @@ Se adjunta listado de evidencias donde se muestra las pruebas de las elecciones 
 * Código de la aplicación web de votación se puede encontrar en el siguiente enlace. 
 [Aplicación Web](https://github.com/Calehudson/proyecto_vot/tree/main)  
 
- 
+* Imágenes:
 
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen2.jpg](Imagen 2)
+Imagen 2. Carpeta de ADRs en GitHub 
+
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen3.jpg](Imagen 3)
+Imagen 3. Fichero del Despliegue del Sistema de votación
+
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen4.jpg](Imagen 4)
+Imagen 4. Asignación de tareas con Planner en Teams
+
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen5.jpg](Imagen 5)
+Imagen 5. Reuniones a través de Microsoft Teams. 
+
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen6.jpg](Imagen 6)
+Imagen 6. Trabajos compartidos. 
+
+![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen7.jpg](Imagen 7)
+Imagen 7. Grabación de reuniones realizadas 
