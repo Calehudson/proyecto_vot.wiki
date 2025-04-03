@@ -1,35 +1,61 @@
-## **Contexto**
-Durante la fase de diseño del sistema de votación, se evaluaron diferentes enfoques arquitectónicos para garantizar una estructura flexible y mantenible. Si bien se optó por una arquitectura monolítica para minimizar la sobrecarga operativa, se decidió utilizar el **patrón Modelo-Vista-Controlador (MVC)** dentro de esta arquitectura en lugar de un diseño monolítico tradicional.
+📌 Contexto
+Durante la evolución del sistema de votación OT, se evaluó la necesidad de una arquitectura más escalable y distribuida que permita un desarrollo modular, despliegue independiente de funcionalidades y una mejor preparación para ambientes cloud (como AWS).
 
-## **Decisión**
-El sistema de votación será desarrollado utilizando una arquitectura **monolítica con el patrón MVC** a través del framework **CodeIgniter (PHP)**, con **MySQL** como base de datos y **Apache** como servidor web.
+La arquitectura monolítica anterior, aunque funcional, presentaba limitaciones en escalabilidad, despliegue independiente y resiliencia del sistema. Por ello, se decidió migrar hacia una arquitectura de microservicios, manteniendo el patrón Modelo-Vista-Controlador (MVC) dentro de cada servicio para conservar claridad y estructura del código.
 
-## **Opciones Consideradas**
+🧠 Decisión
+El sistema será rediseñado bajo una arquitectura de microservicios integrados con MVC, donde cada microservicio será responsable de un dominio funcional específico (usuarios, votos, resultados, participantes, autenticación, etc.) y se comunicará con los demás mediante API REST.
 
-### **1. Arquitectura Monolítica Tradicional**
-✅ Simplicidad en implementación inicial.  
-❌ Mayor dificultad para mantener y escalar.  
-❌ Acoplamiento fuerte entre la capa de datos, lógica de negocio y la interfaz de usuario.  
+Cada servicio estará contenerizado con Docker y desplegado en la nube usando AWS ECS (Elastic Container Service), con las imágenes alojadas en Amazon ECR. El balanceo de carga y la seguridad serán gestionados a través de un API Gateway (Kong) y JWT.
 
-### **2. Arquitectura Monolítica con MVC (Decisión Final)**
-✅ Separación clara de responsabilidades: facilita mantenimiento y escalabilidad.  
-✅ Desarrollo modular y flexible dentro de la estructura monolítica.  
-✅ Permite una futura migración a microservicios si es necesario.  
-✅ Facilita el trabajo en equipo al dividir lógica, interfaz y datos en capas independientes.  
-❌ Requiere un aprendizaje inicial para comprender la estructura MVC.  
+🛠️ Opciones Consideradas
+1. Monolito MVC (anterior)
+✅ Simple de implementar
+❌ Difícil de escalar
+❌ Despliegue único para todo el sistema
+❌ Dificultad para mantener y aislar errores
 
-## **Consecuencias**
-### **✅ Ventajas**
-- **Mantenibilidad mejorada**: gracias a la separación de responsabilidades en Modelo, Vista y Controlador.  
-- **Reutilización de componentes**: reduce redundancias en el código.  
-- **Escalabilidad dentro del entorno monolítico**: facilita la integración de nuevas funcionalidades.  
-- **Desarrollo colaborativo**: distintos desarrolladores pueden trabajar en diferentes capas del sistema sin generar conflictos.  
+2. Microservicios + MVC (Decisión actual)
+✅ Separación de responsabilidades aún más clara
+✅ Despliegue independiente de cada servicio
+✅ Escalabilidad por componentes críticos
+✅ Integración sencilla con contenedores y AWS
+✅ Posibilidad de tener equipos distintos por microservicio
+❌ Aumenta la complejidad inicial de infraestructura
+❌ Requiere sistemas de comunicación y orquestación (API Gateway, monitoreo, logs, etc.)
 
-### **❌ Desventajas**
-- **Requiere una curva de aprendizaje para equipos sin experiencia en MVC.**  
-- **Puede generar sobrecarga en el diseño inicial, aunque a largo plazo mejora la organización del proyecto.**  
+📈 Consecuencias
+✅ Ventajas
+Escalabilidad horizontal: puedes escalar solo los servicios necesarios (por ejemplo, votación en hora punta).
 
-## **Estrategia de Mitigación**
-- **Uso de contenedores con Docker** para facilitar la portabilidad del sistema y la gestión de entornos.  
-- **Modularización del código** dentro del esquema MVC para facilitar futuras migraciones a arquitecturas más escalables.  
-- **Documentación clara** de los componentes del sistema y el patrón MVC para mejorar la curva de aprendizaje del equipo.  
+Despliegue independiente: actualizaciones sin afectar el sistema completo.
+
+Aislamiento de errores: fallos en un servicio no caen todo el sistema.
+
+Facilita DevOps y CI/CD: cada servicio puede tener su pipeline de integración y entrega.
+
+Prepara al sistema para entornos cloud como AWS.
+
+❌ Desventajas
+Mayor complejidad inicial (infraestructura, comunicación entre servicios, redes).
+
+Monitorización distribuida: se requiere buena gestión de logs, trazas y errores.
+
+Curva de aprendizaje más pronunciada en comparación con un monolito tradicional.
+
+🔧 Estrategia de Mitigación
+Uso de contenedores Docker para aislar y estandarizar cada microservicio.
+
+Orquestación a través de AWS ECS (con EC2) para facilitar despliegue y escalabilidad.
+
+Comunicación a través de API REST, gestionada por Kong API Gateway.
+
+Módulos MVC independientes por microservicio para mantener claridad de estructura y facilitar mantenibilidad.
+
+Monitoreo centralizado con CloudWatch y registros de auditoría a través de HTTP LOG.
+
+CI/CD automatizado con GitHub Actions para construcción, pruebas y despliegue de cada microservicio.
+
+📄 Notas Adicionales
+Este cambio permite al equipo pasar de una arquitectura inicial funcional pero limitada a una más escalable, elástica y moderna, alineada con las buenas prácticas de la industria actual.
+El patrón MVC se mantiene para no perder estructura lógica y facilitar la migración de código existente.
