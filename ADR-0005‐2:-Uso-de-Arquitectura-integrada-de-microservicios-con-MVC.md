@@ -1,69 +1,67 @@
-# ADR 0005-2: Uso de Arquitectura Integrada de Microservicios con MVC
-
 ## 📌 Contexto
 
-Durante la evolución del sistema de votación OT, se evaluó la necesidad de una arquitectura más escalable y distribuida que permita un desarrollo modular, despliegue independiente de funcionalidades y una mejor preparación para ambientes cloud como AWS.
+Durante la evolución del sistema de votación OT, se identificaron las limitaciones de la arquitectura monolítica inicial en términos de escalabilidad, mantenibilidad y despliegue independiente.
 
-La arquitectura monolítica anterior, aunque funcional, presentaba limitaciones en escalabilidad, despliegue independiente y resiliencia del sistema. Por ello, se decidió migrar hacia una **arquitectura de microservicios**, manteniendo el patrón **Modelo-Vista-Controlador (MVC)** dentro de cada servicio para conservar claridad y estructura del código.
+Por ello, se planteó una nueva arquitectura basada en **microservicios**, manteniendo el patrón **Modelo-Vista-Controlador (MVC)** en cada servicio. Esta decisión busca modularizar el sistema, mejorar la separación de responsabilidades y permitir una evolución más flexible del proyecto.
 
 ---
 
 ## 🧠 Decisión
 
-El sistema será rediseñado bajo una **arquitectura de microservicios integrados con MVC**, donde cada microservicio será responsable de un dominio funcional específico (usuarios, votos, resultados, participantes, autenticación, etc.) y se comunicará con los demás mediante API REST.
+El sistema será refactorizado hacia una **arquitectura de microservicios con MVC**, donde:
 
-Cada servicio estará contenerizado con Docker y desplegado en la nube usando **AWS ECS**, con las imágenes alojadas en **Amazon ECR**. El balanceo de carga y la seguridad serán gestionados a través de un **API Gateway (Kong)** y tokens **JWT**.
+- Cada microservicio gestiona un dominio específico (usuarios, votos, resultados, autenticación, etc.).
+- Cada microservicio está construido siguiendo el patrón MVC para mantener claridad estructural y separación de lógica.
+- La comunicación entre servicios se realizará mediante **API REST**.
+- La infraestructura podrá ejecutarse localmente con Docker y está pensada para facilitar una futura migración a entornos en la nube.
 
 ---
 
 ## 🛠️ Opciones Consideradas
 
 ### 1. Arquitectura Monolítica con MVC (anterior)
-- ✅ Simple de implementar  
-- ❌ Difícil de escalar  
-- ❌ Despliegue único para todo el sistema  
-- ❌ Dificultad para mantener y aislar errores  
+- ✅ Simple de implementar
+- ❌ Difícil de escalar por partes
+- ❌ El sistema completo se ve afectado por errores individuales
+- ❌ Despliegue conjunto de todo el sistema
 
-### 2. Arquitectura de Microservicios + MVC (Decisión actual)
-- ✅ Separación de responsabilidades aún más clara  
-- ✅ Despliegue independiente de cada servicio  
-- ✅ Escalabilidad por componentes críticos  
-- ✅ Integración sencilla con contenedores y AWS  
-- ✅ Posibilidad de tener equipos distintos por microservicio  
-- ❌ Aumenta la complejidad inicial de infraestructura  
-- ❌ Requiere comunicación entre servicios y monitoreo distribuido  
+### 2. Microservicios + MVC (Decisión actual)
+- ✅ Mejor separación de responsabilidades
+- ✅ Cada componente se puede desarrollar, probar y desplegar por separado
+- ✅ Se adapta mejor al trabajo en equipo distribuido
+- ✅ Facilita pruebas y mantenimiento por módulos
+- ❌ Mayor complejidad técnica en la comunicación entre servicios
+- ❌ Necesita herramientas adicionales para orquestación, monitoreo y trazabilidad
 
 ---
 
 ## 📈 Consecuencias
 
 ### ✅ Ventajas
-- Escalabilidad horizontal (escalado selectivo de servicios).
-- Despliegue independiente por microservicio.
-- Aislamiento de errores.
-- Integración con pipelines CI/CD.
-- Compatibilidad con arquitecturas cloud nativas (AWS).
+- Permite escalar servicios de forma independiente.
+- Cada microservicio tiene su propia lógica MVC, manteniendo buena organización.
+- Facilita pruebas unitarias, integración continua y despliegue independiente.
+- Permite que distintos desarrolladores trabajen en servicios diferentes sin conflictos.
 
 ### ❌ Desventajas
-- Mayor complejidad inicial (orquestación, comunicación, seguridad).
-- Requiere conocimiento y configuración de servicios cloud.
-- Necesidad de monitoreo distribuido y herramientas de logging centralizado.
+- Requiere configuración adicional para que los servicios se comuniquen correctamente.
+- Aumenta la complejidad técnica, sobre todo en entornos de desarrollo local.
+- Introduce nuevos retos como manejo de errores distribuidos o sincronización de datos.
 
 ---
 
 ## 🔧 Estrategia de Mitigación
 
-- Uso de **contenedores Docker** para estandarizar entornos.
-- Despliegue automatizado con **ECS + EC2** desde imágenes alojadas en **ECR**.
-- Comunicación gestionada por **Kong API Gateway** con validación JWT.
-- Uso de **MVC modular** por microservicio para facilitar mantenibilidad.
-- Monitoreo y trazabilidad mediante **CloudWatch Logs** y plugins HTTP LOG.
-- Pipelines CI/CD con **GitHub Actions** para pruebas, construcción y despliegue.
+- Uso de **contenedores Docker** para facilitar la ejecución local de múltiples servicios.
+- Definición clara de contratos API entre servicios.
+- Organización de los microservicios en repositorios bien documentados.
+- Documentación interna del patrón MVC aplicado en cada servicio.
+- Posibilidad futura de orquestar los servicios con herramientas como Docker Compose o Kubernetes.
 
 ---
 
 ## 📄 Notas Finales
 
-Este cambio permite pasar de una arquitectura funcional pero limitada a una **infraestructura moderna y escalable**, alineada con buenas prácticas DevOps y cloud.  
-El patrón MVC se mantiene por su claridad y adaptabilidad, permitiendo además **reutilizar código existente** y facilitar el desarrollo colaborativo.
+Este cambio marca un paso clave en la evolución del sistema, pasando de una estructura monolítica simple a una **arquitectura modular basada en microservicios**, conservando las ventajas del patrón MVC.  
+No implica aún el despliegue en nube, pero sienta las bases para ello en el futuro.
 
