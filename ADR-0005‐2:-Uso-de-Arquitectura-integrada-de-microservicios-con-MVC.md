@@ -1,61 +1,69 @@
-📌 Contexto
-Durante la evolución del sistema de votación OT, se evaluó la necesidad de una arquitectura más escalable y distribuida que permita un desarrollo modular, despliegue independiente de funcionalidades y una mejor preparación para ambientes cloud (como AWS).
+# ADR 0005-2: Uso de Arquitectura Integrada de Microservicios con MVC
 
-La arquitectura monolítica anterior, aunque funcional, presentaba limitaciones en escalabilidad, despliegue independiente y resiliencia del sistema. Por ello, se decidió migrar hacia una arquitectura de microservicios, manteniendo el patrón Modelo-Vista-Controlador (MVC) dentro de cada servicio para conservar claridad y estructura del código.
+## 📌 Contexto
 
-🧠 Decisión
-El sistema será rediseñado bajo una arquitectura de microservicios integrados con MVC, donde cada microservicio será responsable de un dominio funcional específico (usuarios, votos, resultados, participantes, autenticación, etc.) y se comunicará con los demás mediante API REST.
+Durante la evolución del sistema de votación OT, se evaluó la necesidad de una arquitectura más escalable y distribuida que permita un desarrollo modular, despliegue independiente de funcionalidades y una mejor preparación para ambientes cloud como AWS.
 
-Cada servicio estará contenerizado con Docker y desplegado en la nube usando AWS ECS (Elastic Container Service), con las imágenes alojadas en Amazon ECR. El balanceo de carga y la seguridad serán gestionados a través de un API Gateway (Kong) y JWT.
+La arquitectura monolítica anterior, aunque funcional, presentaba limitaciones en escalabilidad, despliegue independiente y resiliencia del sistema. Por ello, se decidió migrar hacia una **arquitectura de microservicios**, manteniendo el patrón **Modelo-Vista-Controlador (MVC)** dentro de cada servicio para conservar claridad y estructura del código.
 
-🛠️ Opciones Consideradas
-1. Monolito MVC (anterior)
-✅ Simple de implementar
-❌ Difícil de escalar
-❌ Despliegue único para todo el sistema
-❌ Dificultad para mantener y aislar errores
+---
 
-2. Microservicios + MVC (Decisión actual)
-✅ Separación de responsabilidades aún más clara
-✅ Despliegue independiente de cada servicio
-✅ Escalabilidad por componentes críticos
-✅ Integración sencilla con contenedores y AWS
-✅ Posibilidad de tener equipos distintos por microservicio
-❌ Aumenta la complejidad inicial de infraestructura
-❌ Requiere sistemas de comunicación y orquestación (API Gateway, monitoreo, logs, etc.)
+## 🧠 Decisión
 
-📈 Consecuencias
-✅ Ventajas
-Escalabilidad horizontal: puedes escalar solo los servicios necesarios (por ejemplo, votación en hora punta).
+El sistema será rediseñado bajo una **arquitectura de microservicios integrados con MVC**, donde cada microservicio será responsable de un dominio funcional específico (usuarios, votos, resultados, participantes, autenticación, etc.) y se comunicará con los demás mediante API REST.
 
-Despliegue independiente: actualizaciones sin afectar el sistema completo.
+Cada servicio estará contenerizado con Docker y desplegado en la nube usando **AWS ECS**, con las imágenes alojadas en **Amazon ECR**. El balanceo de carga y la seguridad serán gestionados a través de un **API Gateway (Kong)** y tokens **JWT**.
 
-Aislamiento de errores: fallos en un servicio no caen todo el sistema.
+---
 
-Facilita DevOps y CI/CD: cada servicio puede tener su pipeline de integración y entrega.
+## 🛠️ Opciones Consideradas
 
-Prepara al sistema para entornos cloud como AWS.
+### 1. Arquitectura Monolítica con MVC (anterior)
+- ✅ Simple de implementar  
+- ❌ Difícil de escalar  
+- ❌ Despliegue único para todo el sistema  
+- ❌ Dificultad para mantener y aislar errores  
 
-❌ Desventajas
-Mayor complejidad inicial (infraestructura, comunicación entre servicios, redes).
+### 2. Arquitectura de Microservicios + MVC (Decisión actual)
+- ✅ Separación de responsabilidades aún más clara  
+- ✅ Despliegue independiente de cada servicio  
+- ✅ Escalabilidad por componentes críticos  
+- ✅ Integración sencilla con contenedores y AWS  
+- ✅ Posibilidad de tener equipos distintos por microservicio  
+- ❌ Aumenta la complejidad inicial de infraestructura  
+- ❌ Requiere comunicación entre servicios y monitoreo distribuido  
 
-Monitorización distribuida: se requiere buena gestión de logs, trazas y errores.
+---
 
-Curva de aprendizaje más pronunciada en comparación con un monolito tradicional.
+## 📈 Consecuencias
 
-🔧 Estrategia de Mitigación
-Uso de contenedores Docker para aislar y estandarizar cada microservicio.
+### ✅ Ventajas
+- Escalabilidad horizontal (escalado selectivo de servicios).
+- Despliegue independiente por microservicio.
+- Aislamiento de errores.
+- Integración con pipelines CI/CD.
+- Compatibilidad con arquitecturas cloud nativas (AWS).
 
-Orquestación a través de AWS ECS (con EC2) para facilitar despliegue y escalabilidad.
+### ❌ Desventajas
+- Mayor complejidad inicial (orquestación, comunicación, seguridad).
+- Requiere conocimiento y configuración de servicios cloud.
+- Necesidad de monitoreo distribuido y herramientas de logging centralizado.
 
-Comunicación a través de API REST, gestionada por Kong API Gateway.
+---
 
-Módulos MVC independientes por microservicio para mantener claridad de estructura y facilitar mantenibilidad.
+## 🔧 Estrategia de Mitigación
 
-Monitoreo centralizado con CloudWatch y registros de auditoría a través de HTTP LOG.
+- Uso de **contenedores Docker** para estandarizar entornos.
+- Despliegue automatizado con **ECS + EC2** desde imágenes alojadas en **ECR**.
+- Comunicación gestionada por **Kong API Gateway** con validación JWT.
+- Uso de **MVC modular** por microservicio para facilitar mantenibilidad.
+- Monitoreo y trazabilidad mediante **CloudWatch Logs** y plugins HTTP LOG.
+- Pipelines CI/CD con **GitHub Actions** para pruebas, construcción y despliegue.
 
-CI/CD automatizado con GitHub Actions para construcción, pruebas y despliegue de cada microservicio.
+---
 
-📄 Notas Adicionales
-Este cambio permite al equipo pasar de una arquitectura inicial funcional pero limitada a una más escalable, elástica y moderna, alineada con las buenas prácticas de la industria actual.
-El patrón MVC se mantiene para no perder estructura lógica y facilitar la migración de código existente.
+## 📄 Notas Finales
+
+Este cambio permite pasar de una arquitectura funcional pero limitada a una **infraestructura moderna y escalable**, alineada con buenas prácticas DevOps y cloud.  
+El patrón MVC se mantiene por su claridad y adaptabilidad, permitiendo además **reutilizar código existente** y facilitar el desarrollo colaborativo.
+
