@@ -114,7 +114,7 @@ Finalmente, para ejecutar el sistema se debe acceder a la dirección:
 
 El sistema desplegará la pantalla inicial con el formulario de votación como lo muestra la Imagen 1. 
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen1.jpg](Imagen 1)
+![Imagen 1](./images/RFI-1_imagen1.jpg)
 
 Imagen 1. Pantalla inicial de la aplicación web de votación. 
 
@@ -155,20 +155,20 @@ Se adjunta listado de evidencias donde se muestra las pruebas de las elecciones 
 
 * Imágenes:
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen2.jpg](Imagen 2)
+![Imagen 2](./images/RFI-1_imagen2.jpg)
 Imagen 2. Carpeta de ADRs en GitHub 
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen3.jpg](Imagen 3)
+![Imagen 3](./images/RFI-1_imagen3.jpg)
 Imagen 3. Fichero del Despliegue del Sistema de votación
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen4.jpg](Imagen 4)
+![Imagen 4](./images/RFI-1_imagen4.jpg)
 Imagen 4. Asignación de tareas con Planner en Teams
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen5.jpg](Imagen 5)
+![Imagen 5](./images/RFI-1_imagen5.jpg)
 Imagen 5. Reuniones a través de Microsoft Teams. 
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen6.jpg](Imagen 6)
+![Imagen 6](./images/RFI-1_imagen6.jpg)
 Imagen 6. Trabajos compartidos. 
 
-![https://github.com/Calehudson/proyecto_vot/blob/main/wiki-images/RFI-1_imagen7.jpg](Imagen 7)
+![Imagen 7](./images/RFI-1_imagen7.jpg)
 Imagen 7. Grabación de reuniones realizadas 
