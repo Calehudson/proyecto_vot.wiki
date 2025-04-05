@@ -156,19 +156,25 @@ Se adjunta listado de evidencias donde se muestra las pruebas de las elecciones 
 * Imágenes:
 
 ![Imagen 2](./images/RFI-1_imagen2.jpg)
+
 Imagen 2. Carpeta de ADRs en GitHub 
 
 ![Imagen 3](./images/RFI-1_imagen3.jpg)
+
 Imagen 3. Fichero del Despliegue del Sistema de votación
 
 ![Imagen 4](./images/RFI-1_imagen4.jpg)
+
 Imagen 4. Asignación de tareas con Planner en Teams
 
 ![Imagen 5](./images/RFI-1_imagen5.jpg)
+
 Imagen 5. Reuniones a través de Microsoft Teams. 
 
 ![Imagen 6](./images/RFI-1_imagen6.jpg)
+
 Imagen 6. Trabajos compartidos. 
 
 ![Imagen 7](./images/RFI-1_imagen7.jpg)
+
 Imagen 7. Grabación de reuniones realizadas 
