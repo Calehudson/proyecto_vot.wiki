@@ -1,4 +1,4 @@
-# RFI II -- PROYECTO DE VOTACIÓN OT
+# RFI II - PROYECTO DE VOTACIÓN OT
 
 **Pertenece a**: Jesús Cedeño, Melany Herrera, Carlos León, Nawel Terha.
 
