@@ -87,7 +87,7 @@ La solución sigue el patrón de microservicios, donde cada funcionalidad princi
 
 El siguiente diagrama muestra la arquitectura que sigue el presente desarrollo.
 
-![](./wiki-images/RFI-2_imagen1.jpg)
+![](./images/RFI-2_imagen1.jpg)
 
 ### Componentes clave
 #### API Gateway (Kong)
