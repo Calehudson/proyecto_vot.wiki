@@ -1,5 +1,4 @@
 **Estado**: Aprobado  
-**Próxima revisión**: Al finalizar el proyecto académico. 
 
 -----
 
