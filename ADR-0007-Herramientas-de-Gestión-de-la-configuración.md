@@ -1,4 +1,4 @@
-Estado: Reemplazado por ADR 0007 - 2
+#### **Estado:** Reemplazado por ADR 0007 - 2
 
 -------
 
