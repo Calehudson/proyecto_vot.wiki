@@ -1,3 +1,5 @@
+#### **Estado:** Reemplazado por ADR 0006 - 2
+
 ## Contexto
 Para el desarrollo del proyecto de sistema de votación se requiere utilizar un modelo de gestión que agilice la realización de las tareas para cada miembro del equipo, priorizando la revisión y entrega de estas de manera continua, además se requiere estar abiertos a la posibilidad de cambios que se puedan presentar en el transcurso del proyecto. Se llegó a la conclusión de utilizar una metodología de gestión Agile, se consideraron los modelos de gestión Kanban, Lean y Scrum; siendo este último el escogido debido a que se adapta mejor a las necesidades del proyecto. 
 
