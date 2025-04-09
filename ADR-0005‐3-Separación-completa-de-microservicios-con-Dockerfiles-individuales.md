@@ -12,7 +12,7 @@ La arquitectura fue reestructurada para que **cada microservicio sea completamen
 
 - Cada microservicio (autenticación, votaciones, participantes, frontend, etc.) cuenta con su **propio `Dockerfile`** y contexto de construcción.
 - Se elimina la dependencia del contenedor Apache como nodo central.
-- La **infraestructura ahora se gestiona desde un `docker-compose.yml` unificado o individual por microservicio**, permitiendo mayor flexibilidad en despliegue.
+- La **infraestructura ahora se gestiona desde un `docker-compose.yml` unificado, permitiendo mayor flexibilidad en despliegue.
 - La integración se gestiona mediante un **API Gateway (Kong)** que enruta las peticiones REST entre servicios.
 
 ---
