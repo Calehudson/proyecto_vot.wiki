@@ -58,7 +58,8 @@ El flujo de Integración Continua (CI) en el proyecto consta de estas fases:
 
 La solución se despliega en una VPC (`10.0.0.0/16`) con dos subnets públicas para Alta Disponibilidad:
 
-![Arquitectura AWS](media/image1.png)
+![Imagen 1](./images/RFI-3_imagen1.jpg)
+Imagen 1. Arquitectura AWS
 
 - **ALB** escucha HTTP/80 → lo envía al **Frontend**.
 - **ALB** escucha HTTP/8000 → lo envía a **Kong**.
@@ -113,13 +114,16 @@ Esto crea VPC, subnets, SG, ALB, ECS Cluster, RDS, Bastión, ECR,…
 
 Estado de la infraestructura del sistema:
 
-Imagen 1. Cluster de Servicios en ECS
-  
-Imagen 2. Balanceador de carga y agentes de escucha
+![Imagen 2](./images/RFI-3_imagen2.jpg)
+Imagen 2. Cluster de Servicios en ECS
+
+![Imagen 3](./images/RFI-3_imagen3.jpg)
+Imagen 3. Balanceador de carga y agentes de escucha
 
 Sistema desplegado:
- 
-Imagen 3. Página de inicio del sistema
+
+![Imagen 4](./images/RFI-3_imagen4.jpg)
+Imagen 4. Página de inicio del sistema
 
 ---
 ## Escalabilidad y Elasticidad
@@ -175,7 +179,8 @@ Los costes mensuales estimados para los recursos en AWS son:
 | Otros                 | 0.11                   | 3.3                     |
 | **Total**             | **2.12**               | **63.6**                |
 
-![Detalle de Costos AWS](media/image5.png)
+![Imagen 5](./images/RFI-3_imagen5.jpg)
+Imagen 5. Detalle de Costos AWS
 
 ### Costo de DynamoDB (Terraform Locks)
 
