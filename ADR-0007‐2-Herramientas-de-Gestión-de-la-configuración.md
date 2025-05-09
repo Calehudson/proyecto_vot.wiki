@@ -10,17 +10,14 @@ Se evaluaron GitHub, GitLab y Jira para gestión técnica, y WhatsApp, Teams y S
 **Herramientas seleccionadas**:  
 - **GitHub** (con GitHub Projects para Kanban).  
 - **Microsoft Teams** (colaboración de archivos).  
-- **WhatsApp** (coordinación ágil e informal).  
+- **WhatsApp** (coordinación ágil).  
 
 **Razones principales**:  
-1. **Gratuidad**:  
    - GitHub y Microsoft Teams gratuitos para grupos pequeños.  
-   - WhatsApp no requiere suscripción.  
-2. **Adaptabilidad**:  
-   - WhatsApp es de uso masivo en el equipo para respuestas rápidas.  
+   - WhatsApp gratis y de fácil acceso.  
+   - WhatsApp permite una comunicación rápida y eficiente.  
    - Teams se usa para reuniones programadas y documentos compartidos.  
-3. **Minimizar complejidad**:  
-   - GitHub Projects + WhatsApp cubren el 90% de las necesidades sin sobrecarga.  
+   - GitHub Projects + WhatsApp permiten tener una coordicación eficiente en cuanto a planificación de tareas.  
 
 ---
 
@@ -38,8 +35,7 @@ Se evaluaron GitHub, GitLab y Jira para gestión técnica, y WhatsApp, Teams y S
 - **Documentación centralizada**: Teams para archivos y GitHub para código.  
 - **$0$ de costos**: Todas las herramientas son gratuitas.  
 
-### ❌ **Negativas**  
-- **Fragmentación de la comunicación**: Algunos mensajes se pierden entre WhatsApp y Teams.  
+### ❌ **Negativas**   
 - **Falta de integración**: No hay sincronización automática entre WhatsApp y GitHub.  
 
 ---
